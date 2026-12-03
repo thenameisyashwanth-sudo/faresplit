@@ -1,0 +1,154 @@
+/* Scoped styles for the interactive sign-in hero so FareSplit's main app theme stays untouched. */
+.signin-hero {
+  --hero-page: #e8ebf1;
+  --hero-ink: #12141b;
+  --hero-mute: #12141b99;
+  --hero-line: #12141b1f;
+  --hero-field: #f6f7fa;
+  --hero-disc: #2f4bf0;
+  --hero-sun: #f2b31b;
+  --font-display-hero: 'Satoshi', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans-hero: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif-hero: 'Instrument Serif', Georgia, serif;
+  --font-wide-hero: 'Unbounded', 'Satoshi', sans-serif;
+  --font-mono-hero: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  background-color: var(--hero-page);
+  color: var(--hero-ink);
+  font-family: var(--font-sans-hero);
+  transition: background-color 0.3s, color 0.3s;
+  overflow-x: hidden;
+}
+
+.signin-hero[data-theme='dark'] {
+  --hero-page: #0e1015;
+  --hero-ink: #eef0f5;
+  --hero-mute: #eef0f599;
+  --hero-line: #eef0f526;
+  --hero-field: #171a21;
+}
+
+.font-display-hero {
+  font-family: var(--font-display-hero);
+}
+.font-serif-hero {
+  font-family: var(--font-serif-hero);
+}
+.font-wide-hero {
+  font-family: var(--font-wide-hero);
+}
+.font-mono-hero {
+  font-family: var(--font-mono-hero);
+}
+
+.hero-bg-page {
+  background-color: var(--hero-page);
+}
+.hero-bg-ink {
+  background-color: var(--hero-ink);
+}
+.hero-bg-field {
+  background-color: var(--hero-field);
+}
+.hero-bg-disc {
+  background-color: var(--hero-disc);
+}
+.hero-bg-sun {
+  background-color: var(--hero-sun);
+}
+.hero-bg-line {
+  background-color: var(--hero-line);
+}
+.hero-text-ink {
+  color: var(--hero-ink);
+}
+.hero-text-page {
+  color: var(--hero-page);
+}
+.hero-text-mute {
+  color: var(--hero-mute);
+}
+.hero-border-line {
+  border-color: var(--hero-line);
+}
+
+/* Satoshi Black, tracked in hard — it reads as one slab behind the head. */
+.signin-headline {
+  font-family: var(--font-display-hero);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+/* The marker sits on the lower half of the name, like a highlighter pass. */
+.signin-marker {
+  background: linear-gradient(transparent 52%, var(--hero-sun) 52%, var(--hero-sun) 92%, transparent 92%);
+  padding-inline: 0.04em;
+}
+
+/* Stage tucks up under the headline so the hair breaks over the type. */
+.signin-stage {
+  margin-top: calc(var(--mega, 80px) * -0.3);
+}
+@media (min-width: 768px) {
+  .signin-stage {
+    margin-top: calc(var(--mega, 160px) * -0.62);
+  }
+}
+
+/* Grab cursor: a ring that shows over the face and tightens while held. */
+.grab-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+.grab-ring::before,
+.grab-ring::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  transition:
+    transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.18s;
+  opacity: 0;
+}
+.grab-ring::before {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid #fff;
+  mix-blend-mode: difference;
+  transform: scale(0.6);
+}
+.grab-ring::after {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+.grab-ring[data-on='1']::before,
+.grab-ring[data-on='1']::after {
+  opacity: 1;
+  transform: scale(1);
+}
+.grab-ring[data-held='1']::before {
+  transform: scale(0.62);
+}
+
+.hint {
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grab-ring::before,
+  .grab-ring::after,
+  .hint {
+    transition: none;
+  }
+}
